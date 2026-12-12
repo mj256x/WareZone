@@ -32,6 +32,14 @@ app.use(attachUser);
 app.use('/', require('./routes/index'));
 app.use('/api/v1/auth', require('./routes/auth'));
 
+// Public: only the system name, needed by the login page and the browser tab.
+app.get('/api/v1/brand', async (req, res, next) => {
+  try {
+    const { loadSettings } = require('./controllers/masterDataController');
+    res.json({ success: true, data: { companyName: (await loadSettings()).companyName } });
+  } catch (error) { next(error); }
+});
+
 // Every business API is protected. Public registration/login/refresh are mounted above.
 app.use('/api/v1', requireAuth);
 app.use('/api/v1/users', require('./routes/users'));

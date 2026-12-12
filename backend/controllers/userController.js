@@ -18,7 +18,7 @@ const roleOf = (u) => (CODES.includes(String(u.role).toUpperCase()) ? String(u.r
 const hash = hashPassword;
 
 const dto = (u) => ({
-  id: String(u._id), email: u.email, fullName: u.fullName ?? u.name ?? u.email, role: roleOf(u), roleName: ROLES.find((r) => r.code === roleOf(u)).name,
+  id: String(u._id), email: u.email, fullName: u.fullName ?? u.name ?? u.email, fullNameAlt: u.fullNameAlt ?? '', role: roleOf(u), roleName: ROLES.find((r) => r.code === roleOf(u)).name,
   isActive: u.isActive !== false, lastLoginAt: iso(u.lastLoginAt), createdAt: iso(u.createdAt), updatedAt: iso(u.updatedAt),
 });
 
@@ -49,6 +49,7 @@ function validate(b, partial) {
   const errors = [];
   const v = {};
   if (!partial || 'email' in b) { if (typeof b.email !== 'string' || !/^\S+@\S+\.\S+$/.test(b.email.trim())) errors.push({ field: 'email', message: 'Enter a valid email' }); else v.email = b.email.trim().toLowerCase(); }
+  if (typeof b.fullNameAlt === 'string') v.fullNameAlt = b.fullNameAlt.trim().slice(0, 150);
   if (!partial || 'fullName' in b) { if (typeof b.fullName !== 'string' || !b.fullName.trim()) errors.push({ field: 'fullName', message: 'Full name is required' }); else v.fullName = b.fullName.trim(); }
   if (!partial || 'role' in b) { if (!CODES.includes(b.role)) errors.push({ field: 'role', message: 'Choose a role' }); else v.role = b.role; }
   if (!partial || 'password' in b) {

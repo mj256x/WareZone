@@ -1,3 +1,4 @@
+import { useBrandName } from '@/hooks/useBrandName';
 import { useEffect, useState } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createQueryClient } from './queryClient';
@@ -24,6 +25,14 @@ function DocumentDirection() {
     }, [direction, locale]);
     return null;
 }
+/** Keeps the browser tab title equal to the system name. */
+function DocumentTitle() {
+    const brandName = useBrandName();
+    useEffect(() => {
+        document.title = brandName;
+    }, [brandName]);
+    return null;
+}
 /** Clears cached server data when the user signs out so the next user never sees it. */
 function CacheResetOnLogout({ client }) {
     const status = useAuthStore((state) => state.status);
@@ -41,6 +50,7 @@ export function AppProviders({ children }) {
         <QueryClientProvider client={queryClient}>
         <SessionBootstrap />
         <DocumentDirection />
+        <DocumentTitle />
         <CacheResetOnLogout client={queryClient}/>
         {children}
         <Toaster />

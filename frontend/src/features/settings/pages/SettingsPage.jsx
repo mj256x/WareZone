@@ -32,6 +32,7 @@ export default function SettingsPage() {
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: queryKeys.settings });
             await queryClient.invalidateQueries({ queryKey: queryKeys.dashboard });
+            await queryClient.invalidateQueries({ queryKey: ['brand'] });
             toast.success('Settings saved');
         },
     });

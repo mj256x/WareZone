@@ -1,3 +1,5 @@
+import { useBrandName } from '@/hooks/useBrandName';
+import { displayName } from '@/utils/displayName';
 import { Link } from 'react-router';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card } from '@/components/ui/Card';
@@ -13,11 +15,12 @@ import { useUiStore } from '@/stores/uiStore';
 import { t, translateVisibleText } from '@/i18n';
 export default function DashboardPage() {
     const dashboard = useDashboard();
+    const brandName = useBrandName();
     const locale = useUiStore((state) => state.locale);
     const user = useCurrentUser();
     return (<QueryBoundary query={dashboard}>
       {(d) => (<>
-          <PageHeader title={`${t('Welcome', locale)}، ${user?.fullName.split(' ')[0] ?? ''}`} subtitle={`${d.companyName} · ${locale === 'ar' ? 'ملخص مباشر للعمليات' : 'live overview'}`}/>
+          <PageHeader title={`${t('Welcome', locale)}${locale === 'ar' ? '،' : ','} ${displayName(user, locale).split(' ')[0]}`} subtitle={`${brandName} · ${locale === 'ar' ? 'ملخص مباشر للعمليات' : 'live overview'}`}/>
           <div className="grid grid-4">
             <StatCard icon="box" label={t('Active products', locale)} value={d.counts.products} hint={`${d.counts.rawMaterials} ${locale === 'ar' ? 'خامات' : 'raw materials'} · ${d.counts.finishedGoods} ${locale === 'ar' ? 'منتجات نهائية' : 'finished goods'}`} to="/products"/>
             <StatCard icon="alert" label={t('Low-stock alerts', locale)} value={d.counts.lowStock} tone={d.counts.lowStock > 0 ? 'danger' : 'default'} hint={locale === 'ar' ? 'الكمية المتاحة أقل من الحد الأدنى' : 'Available below minimum'} to="/inventory/low-stock"/>

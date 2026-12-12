@@ -1,3 +1,4 @@
+import { displayName } from '@/utils/displayName';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -41,7 +42,7 @@ export default function UsersListPage() {
           </Select>
         </FilterBar>
         <DataTable rows={users.data?.items} rowKey={(u) => u.id} loading={users.isPending} error={users.error} onRetry={() => void users.refetch()} sortBy={list.state.sortBy} sortOrder={list.state.sortOrder} onSort={list.toggleSort} columns={[
-            { key: 'name', header: 'Name', sortKey: 'fullName', render: (u) => <Link to={`/users/${u.id}/edit`}>{u.fullName}</Link> },
+            { key: 'name', header: 'Name', sortKey: 'fullName', render: (u) => <Link to={`/users/${u.id}/edit`}>{displayName(u, locale)}</Link> },
             { key: 'email', header: 'Email', sortKey: 'email', render: (u) => u.email },
             { key: 'role', header: 'Role', render: (u) => <Badge tone="primary">{translateVisibleText(u.roleName, locale)}</Badge> },
             { key: 'status', header: 'Status', render: (u) => <ActiveBadge active={u.isActive}/> },

@@ -5,6 +5,7 @@ const userSchema = new mongoose.Schema({
   password: { type: String, required: true }, // scrypt hash ("salt:hash") for users created through /users
   name: { type: String, default: 'User' },     // legacy
   fullName: { type: String },
+  fullNameAlt: { type: String, default: '' }, // same name in the other language (Arabic/English)
   role: { type: String, default: 'OPERATOR' },
   isActive: { type: Boolean, default: true },
   lastLoginAt: { type: Date, default: null },
