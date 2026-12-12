@@ -10,6 +10,14 @@ WareZone is a full-stack Manufacturing & Warehouse Enterprise Resource Planning 
 
 ---
 
+## Branding & Localization
+
+- **System name:** the browser tab title, login page, sidebar and dashboard subtitle all use **Settings → Company name**. The default is **WareZone ERP**. Databases that already hold another company name keep it until it is changed in Settings.
+- **Public brand endpoint:** `GET /api/v1/brand` returns only the company name (no sign-in required) so the login page can display it. All other business endpoints remain protected.
+- **Bilingual user names:** user names follow the interface language (English / Arabic) in the header, dashboard greeting and users list. Administrators can set **Name in the other language** on the user form; if it is empty, the name is transliterated automatically (approximate). Names stored on operational records are shown as saved.
+
+---
+
 ## Technologies Used
 
 ### Backend
@@ -81,11 +89,11 @@ WareZone/
 │   │   ├── app/               # App root, QueryClient/ErrorBoundary providers, lazy router
 │   │   ├── components/        # Reusable UI primitives, DataTable, FilterBar, FormControls, ProtectedRoute
 │   │   ├── features/          # Feature modules (auth, products, inventory, suppliers, procurement, bom, production, quality, reports, settings, users)
-│   │   ├── hooks/             # useListParams, useMasterData, usePermission, useDebouncedValue
+│   │   ├── hooks/             # useListParams, useMasterData, usePermission, useDebouncedValue, useBrandName
 │   │   ├── layouts/           # AuthLayout & DashboardLayout (navigation + theme/locale toggles)
 │   │   ├── services/          # apiClient.js, authService.js, queryKeys.js
 │   │   ├── stores/            # authStore.js, uiStore.js, toastStore.js
-│   │   └── utils/             # Formatting & idempotency key helpers
+│   │   └── utils/             # Formatting, idempotency key & display name helpers
 │   └── tests/
 │       ├── unit/              # Vitest component & client unit tests
 │       └── e2e/               # Playwright end-to-end specs
