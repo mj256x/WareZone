@@ -21,6 +21,7 @@ const publicUser = (user) => ({
   id: String(user._id),
   email: user.email,
   fullName: user.fullName || user.name || user.email,
+  fullNameAlt: user.fullNameAlt || '',
   role: String(user.role || 'OPERATOR').toUpperCase(),
   permissions: permissionsForRole(user.role),
   isActive: user.isActive !== false,

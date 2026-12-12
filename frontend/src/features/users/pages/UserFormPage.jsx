@@ -31,6 +31,7 @@ const ROLE_CODES = [
 function buildSchema(isEdit) {
     return z.object({
         fullName: z.string().trim().min(1, 'Name is required').max(150),
+        fullNameAlt: z.string().trim().max(150),
         email: z.string().trim().pipe(z.email({ error: 'Enter a valid email' })),
         role: z.enum(ROLE_CODES, { error: 'Choose a role' }),
 
@@ -61,6 +62,7 @@ export default function UserFormPage() {
         resolver: zodResolver(buildSchema(isEditing)),
         defaultValues: {
             fullName: '',
+            fullNameAlt: '',
             email: '',
             role: 'OPERATOR',
             password: '',
@@ -84,6 +86,7 @@ export default function UserFormPage() {
 
         reset({
             fullName: user.data.fullName,
+            fullNameAlt: user.data.fullNameAlt ?? '',
             email: user.data.email,
             role: user.data.role,
             password: '',
@@ -97,6 +100,7 @@ export default function UserFormPage() {
     async function submitForm(values) {
         const userData = {
             fullName: values.fullName,
+            fullNameAlt: values.fullNameAlt,
             email: values.email.toLowerCase(),
             role: values.role,
         };
@@ -156,6 +160,16 @@ export default function UserFormPage() {
                                     autoComplete="off"
                                     {...register('fullName')}
                                 />
+                            )}
+                        </Field>
+
+                        <Field
+                            label="Name in the other language"
+                            error={errors.fullNameAlt?.message}
+                            hint="Arabic or English. Used when the site is shown in that language."
+                        >
+                            {(fieldProps) => (
+                                <Input {...fieldProps} autoComplete="off" {...register('fullNameAlt')} />
                             )}
                         </Field>
 

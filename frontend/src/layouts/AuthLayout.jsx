@@ -1,8 +1,10 @@
+import { useBrandName } from '@/hooks/useBrandName';
 import { Outlet } from 'react-router';
 import { useUiStore } from '@/stores/uiStore';
 import { Button } from '@/components/ui/Button';
 import { BrandMark, Icon } from '@/components/ui/Icon';
 export function AuthLayout() {
+    const brandName = useBrandName();
     const locale = useUiStore((state) => state.locale);
     const theme = useUiStore((state) => state.theme);
     const toggleLocale = useUiStore((state) => state.toggleLocale);
@@ -15,7 +17,7 @@ export function AuthLayout() {
             <span className="sidebar__brand-logo" aria-hidden="true">
               <BrandMark />
             </span>
-            <span className="sidebar__brand-name">WareZone</span>
+            <span className="sidebar__brand-name">{brandName}</span>
           </div>
         </div>
         <div className="stack">

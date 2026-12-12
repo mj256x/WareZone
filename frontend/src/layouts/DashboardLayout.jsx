@@ -1,3 +1,5 @@
+import { useBrandName } from '@/hooks/useBrandName';
+import { displayName } from '@/utils/displayName';
 import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate, useNavigation } from 'react-router';
 import { useAuthStore, hasPermission } from '@/stores/authStore';
@@ -6,7 +8,6 @@ import { authService } from '@/services/authService';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { BrandMark, Icon } from '@/components/ui/Icon';
-import { useSettings } from '@/hooks/useMasterData';
 import { humanize } from '@/utils/format';
 import { NAVIGATION } from './navigation';
 import { t, translateVisibleText } from '@/i18n';
@@ -34,8 +35,8 @@ export function DashboardLayout() {
     const theme = useUiStore((state) => state.theme);
     const toggleLocale = useUiStore((state) => state.toggleLocale);
     const toggleTheme = useUiStore((state) => state.toggleTheme);
-    const settings = useSettings();
     const navigate = useNavigate();
+    const brandName = useBrandName();
     const location = useLocation();
     const navigation = useNavigation();
     useEffect(() => {
@@ -138,7 +139,7 @@ export function DashboardLayout() {
           <span className="sidebar__brand-logo" aria-hidden="true">
             <BrandMark />
           </span>
-          <span className="sidebar__brand-name">{settings.data?.companyName ?? 'Manufacturing ERP'}</span>
+          <span className="sidebar__brand-name">{brandName}</span>
         </div>
         {sections.map((section) => (<div key={section.title}>
             <div className="sidebar__section-title">{t(section.title, locale)}</div>
@@ -163,10 +164,10 @@ export function DashboardLayout() {
           <Button size="sm" variant="ghost" icon={<Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16}/>} onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>{locale === 'ar' ? (theme === 'dark' ? 'فاتح' : 'داكن') : (theme === 'dark' ? 'Light' : 'Dark')}</Button>
           {user ? (<div className="topbar__user">
               <div className="avatar" aria-hidden="true">
-                {initials(user.fullName)}
+                {initials(displayName(user, locale))}
               </div>
               <div className="stack-sm" style={{ gap: 0, alignItems: 'flex-start' }}>
-                <strong data-testid="current-user-name">{user.fullName}</strong>
+                <strong data-testid="current-user-name">{displayName(user, locale)}</strong>
                 <Badge tone="primary">{locale === 'ar' ? ({ ADMIN: 'مدير النظام', STOREKEEPER: 'أمين المخزن', PRODUCTION: 'الإنتاج', QC: 'مراقبة الجودة' }[user.role] ?? humanize(user.role)) : humanize(user.role)}</Badge>
               </div>
               <Button size="sm" icon={<Icon name="logout" size={16}/>} onClick={() => void logout()}>
